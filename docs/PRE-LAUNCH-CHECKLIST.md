@@ -8,7 +8,7 @@
 - [ ] 1602 Craft Beer: description (incl. "Malaysia's first licensed craft beer brewery", taken from its own site) and URL confirmed; check any alcohol-advertising rules that apply to listing it
 - [ ] Ownership wording: nothing implies enterprises are wholly owned subsidiaries; G981's shareholding in each is not disclosed
 - [ ] Nothing positions G981 as a fund, licensed family office, PE fund or external capital manager
-- [ ] Founders approve the letter, the use of first names "Aaron & Jen", and signature decision
+- [ ] Founders approve the letter, and the "A&J" signature
 - [ ] Privacy policy reviewed by counsel (PDPA 2010, as amended); date filled in
 - [ ] Footer disclosure reviewed by counsel
 - [ ] Copyright year correct

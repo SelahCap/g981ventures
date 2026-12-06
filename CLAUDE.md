@@ -3,7 +3,7 @@
 Read before changing anything. Brand restraint and privacy matter more than any feature.
 
 ## What this is
-Single-page editorial site for G981 Ventures Sdn. Bhd., a privately held Malaysian family holding company founded by Aaron & Jen. Motto: **Built for generations.** It must feel like an institution with a 100-year horizon: quiet, literary, never promotional.
+Single-page editorial site for G981 Ventures Sdn. Bhd., a privately held Malaysian family holding company founded by a husband and wife. The site signs them only as "A&J"; do not publish their full names. Motto: **Built for generations.** It must feel like an institution with a 100-year horizon: quiet, literary, never promotional.
 
 ## Content rules (non-negotiable)
 - Never invent history, achievements, metrics, licensing status or portfolio companies.

@@ -180,7 +180,7 @@ export const letter = {
     "G981 Ventures is our commitment to that belief.",
     "We are building not merely for ourselves, but for those who will one day continue the story.",
   ],
-  signature: "Aaron & Jen",
+  signature: "A&J",
   signatureRole: "Founders, G981 Ventures",
 };
 
