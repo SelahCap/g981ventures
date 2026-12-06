@@ -1,23 +1,36 @@
-# Deployment
+# Deployment (Netlify, free plan)
 
-## Environments
-| Env | Vercel | `SITE_MODE` | `ALLOW_INDEXING` |
-|---|---|---|---|
-| Preview (every branch/PR) | Preview deployments | `site` | unset (noindex) |
-| Production, pre-launch | Production on `main` | `holding` | `true` once the holding page is live and you want it findable, otherwise unset |
-| Production, launch | Production on `main` | `site` | `true` |
+The site is a fully static export (`out/`): no server, no functions, no database, no paid add-ons.
+Everything below fits Netlify's free plan, free Cloudflare DNS and free email forwarding. The only fixed cost is the domain renewal.
 
-Switching from holding page to full site is a single env-var change and redeploy.
-Also enable Vercel **Deployment Protection** on previews so staging is private.
+## Environments (already set in `netlify.toml`)
+| Context | `SITE_MODE` | `ALLOW_INDEXING` |
+|---|---|---|
+| Production (`main`) | `holding` | `false` |
+| Deploy previews / branch deploys | `site` | `false` |
 
-## Steps
-1. Push the repo to GitHub, import it in Vercel (framework: Next.js, build `npm run build`).
-2. Set the env vars above for Production and Preview.
-3. Add `g981ventures.com` and `www.g981ventures.com` in Vercel → Domains; redirect `www` → apex.
-4. **Cloudflare DNS** (if used): `A @ 76.76.21.21`, `CNAME www cname.vercel-dns.com`, proxy status **DNS only** (grey cloud) so Vercel issues certificates. SSL mode Full (strict) if you later proxy.
-5. HTTPS is enforced by Vercel; HSTS, CSP and other headers come from `vercel.json`.
-6. Email (before setting `site.emailLive = true`): configure the mailbox provider's MX, **SPF** (`v=spf1 include:<provider> -all`), **DKIM** (provider key), **DMARC** (`_dmarc TXT "v=DMARC1; p=quarantine; rua=mailto:<address>"`, move to `p=reject` once clean).
+**Launch:** in `netlify.toml`, set production to `SITE_MODE = "site"` and `ALLOW_INDEXING = "true"`, commit, push. Netlify rebuilds automatically.
+To review the full site before launch, open `/preview` on the production URL, or push a branch and use its branch deploy.
+
+## Connect the repo (one time, ~5 minutes)
+1. Netlify → **Add new project → Import an existing project → GitHub** → choose `SelahCap/g981ventures`.
+2. Netlify reads `netlify.toml`; leave build settings as detected (build `npm run build`, publish `out`). Deploy.
+3. **Domain management → Add a domain** → `g981ventures.com` (add `www` too; `netlify.toml` redirects it to the apex).
+4. DNS, either:
+   - **Netlify DNS** (simplest): point the registrar's nameservers to the ones Netlify shows. Free.
+   - **Cloudflare DNS** (free): `CNAME @ <your-site>.netlify.app` (Cloudflare flattens it) and `CNAME www <your-site>.netlify.app`, proxy **off** (grey cloud) so Netlify can issue the certificate.
+5. **HTTPS**: Netlify issues a free Let's Encrypt certificate automatically. Turn on *Force HTTPS* if offered.
+6. Optional: Site configuration → Build & deploy → set *Deploy previews* to "Don't deploy" or keep, as you prefer. Netlify adds `X-Robots-Tag: noindex` to preview URLs as well.
+
+Keep costs at zero: don't enable paid add-ons (Analytics, Forms, Identity, large media). The site uses none of them.
+
+## Email (before setting `site.emailLive = true`)
+Cheapest path: **Cloudflare Email Routing** (free) forwards `contact@g981ventures.com` to an existing inbox. Requires the domain's DNS on Cloudflare.
+Whatever provider you use, publish:
+- **SPF**: `v=spf1 include:<provider> -all`
+- **DKIM**: the provider's key
+- **DMARC**: `_dmarc TXT "v=DMARC1; p=quarantine; rua=mailto:<address>"`, move to `p=reject` once reports are clean.
 
 ## Notes
-- Static export: there is no server. Security headers must stay in `vercel.json` (or the CDN) — `next.config` headers do not apply to `output: "export"`.
-- CSP allows `'unsafe-inline'` scripts because Next.js inlines hydration data in static exports. There are no third-party origins.
+- Security headers and the CSP live in `netlify.toml` (`next.config` headers don't apply to static exports).
+- CSP allows `'unsafe-inline'` scripts because Next.js inlines hydration data in static exports. No third-party origins are used.

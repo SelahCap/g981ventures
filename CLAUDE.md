@@ -23,7 +23,7 @@ Single-page editorial site for G981 Ventures Sdn. Bhd., a privately held Malaysi
 ## Conventions
 - All copy in `src/content/site.ts`; components contain no copy.
 - Server Components by default; `"use client"` only for `Header` and `RevealObserver`.
-- Static export (`output: "export"`); security headers live in `vercel.json`.
+- Static export (`output: "export"`); security headers live in `netlify.toml`. Hosting is Netlify's free plan: keep it zero-cost (no functions, forms, paid add-ons) until the group earns dividend revenue.
 - No new dependencies without a clear reason.
 - `NEXT_PUBLIC_ALLOW_INDEXING=true` only on production at launch.
 

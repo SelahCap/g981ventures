@@ -3,7 +3,7 @@
 *Built for generations.*
 
 The corporate storytelling website and pre-launch holding page for G981 Ventures Sdn. Bhd.
-Next.js (App Router) + TypeScript + Tailwind CSS 4, exported as a fully static site.
+Next.js (App Router) + TypeScript + Tailwind CSS 4, exported as a fully static site and hosted on Netlify's free plan.
 
 ## Quick start
 
@@ -54,7 +54,7 @@ src/
   content/site.ts all copy, links, placeholders
   assets/fonts/   Cormorant Garamond (OFL) used only for the social image
 docs/             design system, assets, deployment, pre-launch checklist
-vercel.json       security headers + CSP
+netlify.toml      build, environments, security headers, CSP, redirects
 ```
 
 JavaScript on the client is limited to the header (sticky state, active section, mobile menu) and one IntersectionObserver for reveal animations. No analytics, cookies or third-party scripts. Fonts are self-hosted by `next/font`.

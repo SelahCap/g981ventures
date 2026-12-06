@@ -23,8 +23,8 @@
 - [ ] Mailbox live; SPF, DKIM, DMARC pass (test at a mail-tester service); then `site.emailLive = true`
 
 ## Technical
-- [ ] `NEXT_PUBLIC_SITE_MODE=site`, `NEXT_PUBLIC_ALLOW_INDEXING=true` on production only
-- [ ] Previews still noindex and behind Vercel Deployment Protection
+- [ ] `netlify.toml` production context: `SITE_MODE = "site"`, `ALLOW_INDEXING = "true"` (previews stay false)
+- [ ] Deploy previews still noindex
 - [ ] `/robots.txt` and `/sitemap.xml` correct on production; canonical = https://g981ventures.com/
 - [ ] Security headers grade A at securityheaders.com; HTTPS + HSTS working; `www` redirects
 - [ ] Lighthouse (mobile and desktop) ≥95 in all four categories; LCP < 2.5s; CLS < 0.1
