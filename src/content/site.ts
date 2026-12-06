@@ -143,6 +143,18 @@ export const enterprises = {
       ctaLabel: "Explore ON–AM",
       verified: false,
     },
+    {
+      name: "1602 Craft Beer",
+      wordmark: "1602 Craft Beer",
+      sector: "Food & Beverage",
+      tagline: "Savour our local crafted beer.",
+      description:
+        "Malaysia's first licensed craft beer brewery, producing a signature range of lager, pale ale, extra dark and wheat beer across Sarawak and Sabah.",
+      url: "https://www.1602craftbeer.com/",
+      ctaLabel: "Explore 1602 Craft Beer",
+      // Wording taken from 1602craftbeer.com (Dec 2026). Confirm "first licensed" claim and ownership wording before launch.
+      verified: false,
+    },
   ] satisfies Enterprise[],
 };
 

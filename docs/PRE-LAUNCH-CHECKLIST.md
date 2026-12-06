@@ -5,6 +5,7 @@
 - [ ] Selah Capital: description and "Investment Management" wording match its actual operating and licensing status at launch
 - [ ] Selah Capital website (`https://selahcapitalgroup.com`) is live and public. Selah is development-stage: keep its description free of any licensed fund manager / CMSL implication, consistent with its own site rules
 - [ ] ON–AM: description and URL (`https://on-am.com`) confirmed
+- [ ] 1602 Craft Beer: description (incl. "Malaysia's first licensed craft beer brewery", taken from its own site) and URL confirmed; check any alcohol-advertising rules that apply to listing it
 - [ ] Ownership wording: nothing implies enterprises are wholly owned subsidiaries; G981's shareholding in each is not disclosed
 - [ ] Nothing positions G981 as a fund, licensed family office, PE fund or external capital manager
 - [ ] Founders approve the letter, the use of first names "Aaron & Jen", and signature decision
